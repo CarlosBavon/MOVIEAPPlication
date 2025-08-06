@@ -2,7 +2,9 @@ import React, { useState } from "react";
 import MovieList from "./components/MovieList";
 import Filter from "./components/Filter";
 import AddMovie from "./components/AddMovie";
-import Pic from './images/Portrait of a confident young smart looking man _ Premium AI-generated image.jpeg'
+import Pic from './images/Portrait of a confident young smart looking man _ Premium AI-generated image.jpeg';
+import MovieDetails from "./components/MovieDetails";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 const App = () => {
     const [movies, setMovies] = useState([
@@ -34,12 +36,22 @@ const App = () => {
     );
 
     return (
-        <div>
-            <h1>🎥 Movie App</h1>
-            <Filter setFilterTitle={setFilterTitle} setFilterRating={setFilterRating} />
-            <AddMovie addMovie={addMovie} />
-            <MovieList movies={filteredMovies} />
-        </div>
+        <Router>
+            <h1>🎬 Movie App</h1>
+            <Routes>
+                <Route
+                    path="/"
+                    element={
+                        <>
+                            <Filter setFilterTitle={setFilterTitle} setFilterRating={setFilterRating} />
+                            <AddMovie addMovie={addMovie} />
+                            <MovieList movies={filteredMovies} />
+                        </>
+                    }
+                />
+                <Route path="/movie/:title" element={<MovieDetails movies={movies} />} />
+            </Routes>
+        </Router>
     );
 };
 
